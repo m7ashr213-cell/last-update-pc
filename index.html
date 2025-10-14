@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>This PC - Your Computer Solution</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #1E88E5;
+            --secondary-color: #42A5F5;
+            --accent-color: #90CAF9;
+            --background-color: #121212;
+            --text-color: #F5F5F7;
+            --card-color: #1E1E1E;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            --gradient: linear-gradient(135deg, #0D47A1, #1E88E5, #64B5F6);
+            --gradient-light: linear-gradient(135deg, rgba(13, 71, 161, 0.1), rgba(30, 136, 229, 0.1), rgba(100, 181, 246, 0.1));
+        }
+
+        .light-mode {
+            --primary-color: #1565C0;
+            --secondary-color: #1E88E5;
+            --accent-color: #42A5F5;
+            --background-color: #F5F5F7;
+            --text-color: #1D1D1F;
+            --card-color: #FFFFFF;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --gradient: linear-gradient(135deg, #0D47A1, #1E88E5, #64B5F6);
+            --gradient-light: linear-gradient(135deg, rgba(13, 71, 161, 0.1), rgba(30, 136, 229, 0.1), rgba(100, 181, 246, 0.1));
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'SF Pro Display', 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--background-color);
+            color: var(--text-color);
+            transition: var(--transition);
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        header {
+            background-color: rgba(30, 30, 30, 0.8);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 22px;
+            box-shadow: 0 4px 15px rgba(30, 136, 229, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logo-icon::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            transform: rotate(45deg);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) rotate(45deg); }
+        }
+
+        .logo-text {
+            font-size: 28px;
+            font-weight: 800;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background-color: var(--card-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-color);
+            text-decoration: none;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .social-icon::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient);
+            opacity: 0;
+            transition: var(--transition);
+            z-index: -1;
+        }
+
+        .social-icon:hover {
+            transform: translateY(-5px) scale(1.1);
+            color: white;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .social-icon:hover::before {
+            opacity: 1;
+        }
+
+        .theme-toggle {
+            background: var(--card-color);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            color: var(--text-color);
+            font-size: 22px;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .theme-toggle:hover {
+            transform: rotate(15deg);
+            background: var(--gradient);
+            color: white;
+        }
+
+        .hero {
+            padding: 120px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: var(--gradient-light);
+            z-index: -1;
+        }
+
+        .app-image-container {
+            position: relative;
+            width: 320px;
+            height: 320px;
+            margin: 0 auto 50px;
+            perspective: 1200px;
+            cursor: pointer;
+        }
+
+        .app-image {
+            width: 100%;
+            height: 100%;
+            background-image: url('https://cdn-icons-png.flaticon.com/512/8071/8071158.png');
+            background-size: 70%;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-color: #000000;
+            border-radius: 35px;
+            box-shadow: 
+                0 20px 40px rgba(0, 0, 0, 0.4),
+                0 0 0 1px rgba(255, 255, 255, 0.1),
+                0 0 50px rgba(30, 136, 229, 0.5);
+            transform-style: preserve-3d;
+            animation: float 8s ease-in-out infinite;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.1s ease-out;
+        }
+
+        .app-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient);
+            opacity: 0.2;
+            z-index: 1;
+        }
+
+        .app-image::after {
+            content: '';
+            position: absolute;
+            top: -10%;
+            left: -10%;
+            width: 120%;
+            height: 120%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transform: rotate(45deg);
+            animation: shimmer 5s infinite;
+            z-index: 2;
+        }
+
+        @keyframes float {
+            0%, 100% { 
+                transform: translateY(0) rotateX(5deg) rotateY(5deg) scale(1); 
+            }
+            25% { 
+                transform: translateY(-20px) rotateX(-5deg) rotateY(10deg) scale(1.02); 
+            }
+            50% { 
+                transform: translateY(-10px) rotateX(10deg) rotateY(-5deg) scale(1.01); 
+            }
+            75% { 
+                transform: translateY(-15px) rotateX(-10deg) rotateY(-10deg) scale(1.02); 
+            }
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) rotate(45deg); }
+        }
+
+        .hero h1 {
+            font-size: 52px;
+            margin-bottom: 20px;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 800;
+        }
+
+        .version-info {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            font-size: 28px;
+            font-weight: 600;
+        }
+
+        .version-check {
+            color: #4CAF50;
+            font-size: 32px;
+        }
+
+        .wish-message {
+            font-size: 24px;
+            animation: gentleBounce 2s infinite;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-weight: 500;
+        }
+
+        @keyframes gentleBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .developer {
+            margin: 50px auto;
+            padding: 30px;
+            background-color: var(--card-color);
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+            overflow: hidden;
+            max-width: 600px;
+            text-align: center;
+        }
+
+        .developer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient);
+        }
+
+        .developer h3 {
+            font-size: 28px;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .developer p {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+
+        footer {
+            background-color: var(--card-color);
+            padding: 50px 0 30px;
+            text-align: center;
+            box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-link {
+            color: var(--text-color);
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 16px;
+            position: relative;
+        }
+
+        .footer-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient);
+            transition: var(--transition);
+        }
+
+        .footer-link:hover {
+            color: var(--primary-color);
+        }
+
+        .footer-link:hover::after {
+            width: 100%;
+        }
+
+        .copyright {
+            font-size: 16px;
+            color: var(--text-color);
+            opacity: 0.7;
+            margin-top: 20px;
+        }
+
+        /* Welcome Message Styles */
+        .welcome-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .welcome-content {
+            background-color: var(--card-color);
+            border-radius: 20px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            transform: scale(0.9);
+            animation: scaleUp 0.3s forwards;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        @keyframes scaleUp {
+            to { transform: scale(1); }
+        }
+
+        .welcome-header {
+            padding: 20px;
+            background: var(--gradient);
+            color: white;
+            text-align: center;
+            position: relative;
+        }
+
+        .welcome-header h2 {
+            font-size: 24px;
+            margin: 0;
+        }
+
+        .close-welcome {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 24px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .close-welcome:hover {
+            transform: rotate(90deg);
+        }
+
+        .welcome-body {
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .welcome-version-info {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        .welcome-version-check {
+            color: #4CAF50;
+            font-size: 28px;
+        }
+
+        .welcome-wish-message {
+            font-size: 22px;
+            animation: gentleBounce 2s infinite;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-weight: 500;
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .hero h1 {
+                font-size: 38px;
+            }
+            
+            .app-image-container {
+                width: 280px;
+                height: 280px;
+            }
+
+            .version-info {
+                font-size: 22px;
+            }
+
+            .wish-message {
+                font-size: 20px;
+            }
+
+            .welcome-version-info {
+                font-size: 20px;
+            }
+
+            .welcome-wish-message {
+                font-size: 18px;
+            }
+            
+            .footer-links {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .welcome-content {
+                width: 95%;
+            }
+        }
+
+        /* تحسينات إضافية */
+        .app-image.loading {
+            background: var(--gradient-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .app-image.loading::after {
+            content: 'Loading...';
+            color: white;
+            font-size: 18px;
+            z-index: 3;
+        }
+
+        .social-icon:focus,
+        .theme-toggle:focus {
+            outline: 2px solid var(--primary-color);
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="nav-container">
+                <a href="#" class="logo">
+                    <div class="logo-icon">iOS</div>
+                    <div class="logo-text">iOS Store</div>
+                </a>
+                <div class="social-icons">
+                    <a href="https://wa.me/201019569018" class="social-icon" target="_blank" aria-label="WhatsApp">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                    <a href="https://www.instagram.com/mhamedashrf.0" class="social-icon" target="_blank" aria-label="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="https://t.me/h_moh_za" class="social-icon" target="_blank" aria-label="Telegram">
+                        <i class="fab fa-telegram"></i>
+                    </a>
+                </div>
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark/light mode">
+                    <i class="fas fa-sun"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="app-image-container" id="appImageContainer">
+                <div class="app-image" id="appImage"></div>
+            </div>
+            <h1>This PC</h1>
+            
+            <div class="version-info">
+                <i class="fas fa-check-circle version-check"></i>
+                <span>This application is the latest version</span>
+            </div>
+            <div class="wish-message">
+                <span>We hope you have a great experience</span>
+                <span style="animation: gentleBounce 2s infinite">😊</span>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="developer">
+            <h3>Developer: Mohamed Ashraf</h3>
+            <p>Professional application developer with extensive experience in creating innovative solutions for computer users.</p>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-links">
+                <a href="#" class="footer-link">Privacy Policy</a>
+                <a href="#" class="footer-link">Terms of Use</a>
+                <a href="#" class="footer-link">Contact Us</a>
+            </div>
+            <p class="copyright">© 2025 This PC by iosmodx. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Welcome Message Modal -->
+    <div class="welcome-modal" id="welcomeModal">
+        <div class="welcome-content">
+            <div class="welcome-header">
+                <h2>Welcome to iOS Store!</h2>
+                <span class="close-welcome" id="closeWelcome">&times;</span>
+            </div>
+            <div class="welcome-body">
+                <div class="welcome-version-info">
+                    <i class="fas fa-check-circle welcome-version-check"></i>
+                    <span>This application is the latest version</span>
+                </div>
+                <div class="welcome-wish-message">
+                    <span>We hope you have a great experience</span>
+                    <span style="animation: gentleBounce 2s infinite">😊</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Dark/Light mode toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = themeToggle.querySelector('i');
+        
+        // Start with dark mode (default)
+        document.body.classList.remove('light-mode');
+        themeIcon.classList.remove('fa-moon');
+        themeIcon.classList.add('fa-sun');
+        
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('light-mode');
+            
+            if (document.body.classList.contains('light-mode')) {
+                themeIcon.classList.remove('fa-sun');
+                themeIcon.classList.add('fa-moon');
+            } else {
+                themeIcon.classList.remove('fa-moon');
+                themeIcon.classList.add('fa-sun');
+            }
+            
+            // Save preference in localStorage
+            localStorage.setItem('theme', document.body.classList.contains('light-mode') ? 'light' : 'dark');
+        });
+
+        // Load saved preference
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'light') {
+            document.body.classList.add('light-mode');
+            themeIcon.classList.remove('fa-sun');
+            themeIcon.classList.add('fa-moon');
+        }
+
+        // Improve image quality
+        const appImage = document.getElementById('appImage');
+        
+        // Add loading state for image
+        appImage.classList.add('loading');
+        
+        const img = new Image();
+        img.onload = function() {
+            appImage.style.backgroundImage = `url('${img.src}')`;
+            appImage.classList.remove('loading');
+        };
+        img.onerror = function() {
+            // Use high-quality fallback image if loading fails
+            appImage.style.backgroundImage = "url('https://cdn-icons-png.flaticon.com/512/8071/8071158.png')";
+            appImage.classList.remove('loading');
+        };
+        img.src = 'https://cdn-icons-png.flaticon.com/512/8071/8071158.png';
+
+        // Image click event for welcome message
+        const appImageContainer = document.getElementById('appImageContainer');
+        const welcomeModal = document.getElementById('welcomeModal');
+        const closeWelcome = document.getElementById('closeWelcome');
+        
+        appImageContainer.addEventListener('click', () => {
+            welcomeModal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        });
+
+        // Close welcome modal when X is clicked
+        closeWelcome.addEventListener('click', () => {
+            welcomeModal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        });
+
+        // Close welcome modal when clicking outside
+        window.addEventListener('click', (e) => {
+            if (e.target === welcomeModal) {
+                welcomeModal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // Image movement effects with mouse
+        document.addEventListener('mousemove', (e) => {
+            const mouseX = e.clientX / window.innerWidth;
+            const mouseY = e.clientY / window.innerHeight;
+            
+            const moveX = (mouseX - 0.5) * 30; // Horizontal movement
+            const moveY = (mouseY - 0.5) * 30; // Vertical movement
+            
+            appImage.style.transform = `translateY(${moveY}px) translateX(${moveX}px) rotateX(${moveY * 0.5}deg) rotateY(${moveX * 0.5}deg)`;
+        });
+
+        // Smooth scrolling effects
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Show welcome modal after 2 seconds
+        setTimeout(() => {
+            welcomeModal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }, 2000);
+    </script>
+</body>
+</html>
